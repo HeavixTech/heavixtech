@@ -76,7 +76,7 @@ const CaseStudy = () => {
   );
 
   return (
-    <section className="relative bg-transparent py-24 px-6 lg:px-8 overflow-hidden select-none font-sans z-10">
+    <section className="relative bg-transparent py-12 sm:py-20 lg:py-24 px-6 lg:px-8 overflow-hidden select-none font-sans z-10">
       <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
         {/* Left — Labels & CTA */}
@@ -87,7 +87,7 @@ const CaseStudy = () => {
             </span>
           )}
           {headings.caseStudyTitle && (
-            <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 mt-3 sm:text-5xl leading-[1.15]">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-gray-900 mt-3 leading-[1.15]">
               {headings.caseStudyTitle}
             </h2>
           )}
@@ -104,7 +104,7 @@ const CaseStudy = () => {
         </div>
 
         {/* Right — 3-column masonry */}
-        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <div className="flex flex-col gap-6">{col1.map(renderCard)}</div>
           <div className="flex flex-col gap-6 sm:mt-10">{col2.map(renderCard)}</div>
           <div className="flex flex-col gap-6">{col3.map(renderCard)}</div>

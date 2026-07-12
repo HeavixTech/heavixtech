@@ -28,8 +28,8 @@ const Team = () => {
   if (loading || teamMembers.length === 0) return null;
 
   return (
-    <section className="bg-transparent py-24 border-t border-b border-gray-150 font-sans overflow-hidden relative z-10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between mb-16">
+    <section className="bg-transparent py-12 sm:py-20 lg:py-24 border-t border-b border-gray-150 font-sans overflow-hidden relative z-10">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 lg:mb-16">
         <div>
           {headings.teamSubtitle && (
             <span className="text-[13px] font-bold tracking-widest text-teal-500 uppercase">
@@ -37,7 +37,7 @@ const Team = () => {
             </span>
           )}
           {headings.teamTitle && (
-            <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 mt-2 sm:text-5xl">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-gray-900 mt-2">
               {headings.teamTitle}
             </h2>
           )}

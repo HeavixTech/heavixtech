@@ -31,7 +31,7 @@ const Contact = () => {
   };
 
   return (
-    <section className="bg-transparent py-24 px-6 lg:px-8 max-w-7xl mx-auto font-sans relative z-10">
+    <section className="bg-transparent py-12 sm:py-20 lg:py-24 px-6 lg:px-8 max-w-7xl mx-auto font-sans relative z-10">
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
@@ -41,7 +41,7 @@ const Contact = () => {
             <span className="text-[13px] font-bold tracking-widest text-teal-500 uppercase flex items-center gap-1.5">
               <Sparkles className="h-4 w-4 text-teal-500" /> PARTNER WITH US
             </span>
-            <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 mt-2 sm:text-5xl leading-[1.1]">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-gray-900 mt-2 leading-[1.1]">
               Ready to build something <span className="text-teal-500">exceptional</span>?
             </h2>
           </div>
@@ -96,7 +96,7 @@ const Contact = () => {
 
         {/* Right Column: Form Container */}
         <div className="lg:col-span-7">
-          <div className="bg-white border border-gray-150 rounded-3xl p-8 lg:p-10 shadow-sm hover:shadow-md transition-all duration-300">
+          <div className="bg-white border border-gray-150 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sm hover:shadow-md transition-all duration-300">
 
             <h3 className="text-2xl font-bold text-gray-900 mb-6">
               Quick Inquiry

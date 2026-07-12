@@ -21,6 +21,7 @@ import AdminSettings from '../Pages/Admin/AdminSettings';
 import Login from '../Pages/Admin/Login';
 import AdminCareers from '../Pages/Admin/AdminCareers';
 import AdminApplications from '../Pages/Admin/AdminApplications';
+import NotFound from '../Pages/NotFound';
 
 const AppRoutes = () => {
   return (
@@ -45,6 +46,9 @@ const AppRoutes = () => {
         <Route path="careers" element={<AdminCareers />} />
         <Route path="applications" element={<AdminApplications />} />
       </Route>
+
+      {/* 404 catch-all */}
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 };

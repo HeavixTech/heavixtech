@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Host
+Host: https://heavixtech.com
+
+# Sitemap
+Sitemap: https://heavixtech.com/sitemap.xml
