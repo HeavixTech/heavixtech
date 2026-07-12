@@ -44,7 +44,7 @@ app.get('/health', (req, res) => {
   res.status(200).json({ status: 'OK', message: 'Server is running perfectly' });
 });
 app.get('/', (req, res) => {
-  res.status(200).json({ status: 'OK', message: 'Server is running perfectly' });
+  res.status(200).json({ status: 'OK', message: 'Welcome to HeavixTech API' });
 });
 // Database Connection & Server startup
 mongoose
