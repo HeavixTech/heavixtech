@@ -80,7 +80,7 @@ const Hero = () => {
 
             {/* Title */}
             {loaded && settings?.heroTitle && (
-              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.1] mb-6">
+              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.15] mb-5">
                 {settings.heroTitle}
               </h1>
             )}
@@ -110,7 +110,7 @@ const Hero = () => {
             </div>
 
             {/* Featured In */}
-            <div className="mt-14 flex flex-col items-start gap-4">
+            <div className="mt-6 sm:mt-14 flex flex-col items-start gap-4">
               <p className="text-[11px] font-bold text-white/60 uppercase tracking-widest">Featured In:</p>
               <div className="flex flex-wrap items-center justify-start gap-x-6 gap-y-3 opacity-90">
                 {['Forbes', 'Business Insider', 'Yahoo! Finance', 'Mashable', 'TechCrunch'].map((pub) => (
@@ -123,7 +123,7 @@ const Hero = () => {
       </div>
 
       {/* Marquee Strip */}
-      <div className="bg-white border-t border-b border-gray-100 py-14 flex flex-col gap-8 overflow-hidden">
+      <div className="bg-white border-t border-b border-gray-100 py-8 sm:py-14 flex flex-col gap-8 overflow-hidden">
         <div className="relative flex overflow-hidden py-1">
           <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />

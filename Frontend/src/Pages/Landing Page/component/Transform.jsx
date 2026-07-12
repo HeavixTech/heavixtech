@@ -30,7 +30,7 @@ const Transform = () => {
   if (loading || services.length === 0) return null;
 
   return (
-    <section className="bg-transparent py-24 px-6 lg:px-8 max-w-7xl mx-auto font-sans relative z-10">
+    <section className="bg-transparent py-12 sm:py-20 lg:py-24 px-6 lg:px-8 max-w-7xl mx-auto font-sans relative z-10">
       {/* Header */}
       <div className="mb-12">
         {headings.servicesSubtitle && (
@@ -39,14 +39,14 @@ const Transform = () => {
           </span>
         )}
         {headings.servicesTitle && (
-          <h2 className="text-4xl font-extrabold tracking-tight text-gray-900 mt-2 sm:text-5xl">
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-gray-900 mt-2">
             {headings.servicesTitle}
           </h2>
         )}
       </div>
 
       {/* Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {visibleServices.map((service, index) => (
           <a
             key={service._id}
