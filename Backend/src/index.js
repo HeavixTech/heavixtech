@@ -48,19 +48,17 @@ app.get('/health', (req, res) => {
 app.get('/', (req, res) => {
   res.status(200).json({ status: 'OK', message: 'Welcome to HeavixTech API' });
 });
-// Database Connection & Server startup
+// Start the Express server immediately so Render detects it as active and healthy instantly
+app.listen(PORT, () => {
+  console.log(`Express server is listening on http://localhost:${PORT}`);
+});
+
+// Database Connection in the background (asynchronous)
 mongoose
   .connect(MONGO_URI)
   .then(() => {
     console.log('Successfully connected to MongoDB Database.');
-    app.listen(PORT, () => {
-      console.log(`Express server is listening on http://localhost:${PORT}`);
-    });
   })
   .catch((err) => {
     console.error('CRITICAL: Database connection failed. Please ensure MongoDB is running local/cloud.', err.message);
-    // Even if database fails, start the server so the APIs return error instead of hanging
-    app.listen(PORT, () => {
-      console.log(`Express server is listening on http://localhost:${PORT} (WITHOUT MONGODB CONNECTION)`);
-    });
   });
