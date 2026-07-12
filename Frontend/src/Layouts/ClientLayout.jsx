@@ -144,11 +144,11 @@ const ClientLayout = () => {
                         <div>
                             <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Services</h4>
                             <ul className="space-y-2.5 text-[14px] font-medium text-gray-600">
-                                <li><Link to="/services/custom-software" className="hover:text-blue-600 transition-colors">Software Development</Link></li>
-                                <li><Link to="/services/react" className="hover:text-blue-600 transition-colors">Web Development</Link></li>
-                                <li><Link to="/services/android" className="hover:text-blue-600 transition-colors">Mobile Development</Link></li>
-                                <li><Link to="/services/ai-solutions" className="hover:text-blue-600 transition-colors">AI & Automation</Link></li>
-                                <li><Link to="/services/cloud" className="hover:text-blue-600 transition-colors">Cloud & DevOps</Link></li>
+                                <li><Link to="/services" className="hover:text-blue-600 transition-colors">Software Development</Link></li>
+                                <li><Link to="/services" className="hover:text-blue-600 transition-colors">Web Development</Link></li>
+                                <li><Link to="/services" className="hover:text-blue-600 transition-colors">Mobile Development</Link></li>
+                                <li><Link to="/services" className="hover:text-blue-600 transition-colors">AI &amp; Automation</Link></li>
+                                <li><Link to="/services" className="hover:text-blue-600 transition-colors">Cloud &amp; DevOps</Link></li>
                             </ul>
                         </div>
 
@@ -156,11 +156,11 @@ const ClientLayout = () => {
                         <div>
                             <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Industries</h4>
                             <ul className="space-y-2.5 text-[14px] font-medium text-gray-600">
-                                <li><Link to="/industries/healthcare" className="hover:text-blue-600 transition-colors">Healthcare</Link></li>
-                                <li><Link to="/industries/fintech" className="hover:text-blue-600 transition-colors">FinTech</Link></li>
-                                <li><Link to="/industries/ecommerce" className="hover:text-blue-600 transition-colors">E-Commerce</Link></li>
-                                <li><Link to="/industries/logistics" className="hover:text-blue-600 transition-colors">Logistics</Link></li>
-                                <li><Link to="/industries/startups" className="hover:text-blue-600 transition-colors">Startups</Link></li>
+                                <li><Link to="/portfolio" className="hover:text-blue-600 transition-colors">Healthcare</Link></li>
+                                <li><Link to="/portfolio" className="hover:text-blue-600 transition-colors">FinTech</Link></li>
+                                <li><Link to="/portfolio" className="hover:text-blue-600 transition-colors">E-Commerce</Link></li>
+                                <li><Link to="/portfolio" className="hover:text-blue-600 transition-colors">Logistics</Link></li>
+                                <li><Link to="/portfolio" className="hover:text-blue-600 transition-colors">Startups</Link></li>
                             </ul>
                         </div>
 
@@ -169,9 +169,9 @@ const ClientLayout = () => {
                             <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Join HeavixTech</h4>
                             <ul className="space-y-2.5 text-[14px] font-medium text-gray-600">
                                 <li><Link to="/careers" className="hover:text-blue-600 transition-colors">Careers</Link></li>
-                                <li><Link to="/join/internships" className="hover:text-blue-600 transition-colors">Internships</Link></li>
-                                <li><Link to="/join/life" className="hover:text-blue-600 transition-colors">Life at HeavixTech</Link></li>
-                                <li><Link to="/join/culture" className="hover:text-blue-600 transition-colors">Our Culture</Link></li>
+                                <li><Link to="/careers" className="hover:text-blue-600 transition-colors">Internships</Link></li>
+                                <li><Link to="/about" className="hover:text-blue-600 transition-colors">Life at HeavixTech</Link></li>
+                                <li><Link to="/about" className="hover:text-blue-600 transition-colors">Our Culture</Link></li>
                             </ul>
                         </div>
 
@@ -181,7 +181,7 @@ const ClientLayout = () => {
                             <ul className="space-y-2.5 text-[14px] font-medium text-gray-600">
                                 <li><Link to="/about" className="hover:text-blue-600 transition-colors">About Us</Link></li>
                                 <li><Link to="/portfolio" className="hover:text-blue-600 transition-colors">Portfolio</Link></li>
-                                <li><Link to="/blog" className="hover:text-blue-600 transition-colors">Blog</Link></li>
+                                <li><Link to="/contact" className="hover:text-blue-600 transition-colors">Blog</Link></li>
                                 <li><Link to="/contact" className="hover:text-blue-600 transition-colors">Contact</Link></li>
                             </ul>
                         </div>
@@ -202,8 +202,8 @@ const ClientLayout = () => {
                         </p>
 
                         <div className="flex items-center gap-4 text-xs font-semibold text-gray-500">
-                            <Link to="/privacy" className="hover:text-gray-900 transition-colors">Privacy Policy</Link>
-                            <Link to="/terms" className="hover:text-gray-900 transition-colors">Terms of Service</Link>
+                            <Link to="/contact" className="hover:text-gray-900 transition-colors">Privacy Policy</Link>
+                            <Link to="/contact" className="hover:text-gray-900 transition-colors">Terms of Service</Link>
                         </div>
                     </div>
                 </div>
