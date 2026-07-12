@@ -3,7 +3,16 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import path from 'path';
+import dns from 'dns';
 import { fileURLToPath } from 'url';
+
+// Force DNS resolution order to IPv4 first to fix SRV lookup failure on Node 18+ on Windows
+dns.setDefaultResultOrder('ipv4first');
+try {
+  dns.setServers(['8.8.8.8', '8.8.4.4']);
+} catch (e) {
+  console.warn('Could not set custom DNS servers, using system default.');
+}
 import apiRouter from './router/apiRouter.js';
 
 dotenv.config();
@@ -13,7 +22,11 @@ const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/heavixtech';
 
 // Middleware
-app.use(cors());
+const clientUrl = process.env.CLIENT_URL;
+app.use(cors({
+  origin: clientUrl ? clientUrl.split(',').map(url => url.trim()) : '*',
+  credentials: true
+}));
 app.use(express.json());
 
 // Resolve __dirname in ES module
@@ -30,7 +43,9 @@ app.use('/api', apiRouter);
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'OK', message: 'Server is running perfectly' });
 });
-
+app.get('/', (req, res) => {
+  res.status(200).json({ status: 'OK', message: 'Server is running perfectly' });
+});
 // Database Connection & Server startup
 mongoose
   .connect(MONGO_URI)

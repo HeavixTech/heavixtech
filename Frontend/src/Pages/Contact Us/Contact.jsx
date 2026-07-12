@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { Globe, Users, ChevronDown, CheckCircle, AlertCircle, RefreshCw, Send } from 'lucide-react';
 
-const API_BASE = 'http://localhost:5000/api';
+import { API_BASE } from '../../config/api';
 
 const Contact = () => {
   const [formData, setFormData] = useState({

@@ -33,16 +33,57 @@ const upload = multer({
   limits: { fileSize: 10 * 1024 * 1024 }, // limit file size to 10MB
 });
 
+import cloudinary from '../utils/cloudinary.js';
+
 // Single image upload route
-router.post('/upload', upload.single('image'), (req, res) => {
+router.post('/upload', upload.single('image'), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ message: 'No file uploaded' });
     }
-    // Return relative path that client can fetch
-    const fileUrl = `/uploads/${req.file.filename}`;
-    return res.status(200).json({ url: fileUrl });
+
+    // Check if Cloudinary is configured
+    const isCloudinaryConfigured =
+      process.env.CLOUDINARY_CLOUD_NAME &&
+      process.env.CLOUDINARY_API_KEY &&
+      process.env.CLOUDINARY_API_SECRET;
+
+    if (isCloudinaryConfigured) {
+      try {
+        // Upload file to Cloudinary
+        const result = await cloudinary.uploader.upload(req.file.path, {
+          folder: 'heavixtech_portfolio',
+          use_filename: true,
+          unique_filename: true,
+        });
+
+        // Clean up the local temp file after upload
+        if (fs.existsSync(req.file.path)) {
+          fs.unlinkSync(req.file.path);
+        }
+
+        // Return the Cloudinary URL
+        return res.status(200).json({ url: result.secure_url });
+      } catch (cloudinaryError) {
+        console.error('Cloudinary Upload Error, falling back to local storage:', cloudinaryError);
+        // Fallback to local storage if Cloudinary upload fails
+        const fileUrl = `/uploads/${req.file.filename}`;
+        return res.status(200).json({ url: fileUrl });
+      }
+    } else {
+      // Fallback if Cloudinary config is missing
+      const fileUrl = `/uploads/${req.file.filename}`;
+      return res.status(200).json({ url: fileUrl });
+    }
   } catch (error) {
+    // If an error happens, try to clean up local file if it exists
+    if (req.file && req.file.path && fs.existsSync(req.file.path)) {
+      try {
+        fs.unlinkSync(req.file.path);
+      } catch (err) {
+        console.error('Error cleaning up local file:', err);
+      }
+    }
     return res.status(500).json({ message: 'Error uploading file', error: error.message });
   }
 });

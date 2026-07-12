@@ -7,7 +7,7 @@ import {
   FileText, MessageSquare, Link2
 } from 'lucide-react';
 
-const API_BASE = 'http://localhost:5000/api';
+import { API_BASE } from '../../config/api';
 
 const STATUS_CONFIG = {
   'Applied':      { color: 'bg-blue-50 text-blue-700 border-blue-200',    dot: 'bg-blue-500',    icon: Mail },

@@ -2,13 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
-const API_BASE = 'http://localhost:5000/api';
+import { API_BASE, getImageUrl } from '../../../config/api';
 
-const resolveImage = (img) => {
-  if (!img) return '';
-  if (img.startsWith('http') || img.startsWith('blob:')) return img;
-  return `http://localhost:5000${img}`;
-};
+const resolveImage = getImageUrl;
 
 const Team = () => {
   const [teamMembers, setTeamMembers] = useState([]);

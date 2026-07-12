@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { Play, Activity, ShieldCheck, Zap, Heart, Terminal, Database } from 'lucide-react';
 
-const API_BASE = 'http://localhost:5000/api';
+import { API_BASE } from '../../../config/api';
 
 const LOOP_DURATION = 60;
 

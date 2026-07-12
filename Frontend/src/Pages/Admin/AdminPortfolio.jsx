@@ -6,14 +6,10 @@ import {
   AlertCircle, RefreshCw, Layers, BookOpen, UploadCloud, Link2, ImageIcon
 } from 'lucide-react';
 
-const API_BASE = 'http://localhost:5000/api';
+import { API_BASE, getImageUrl } from '../../config/api';
 
 // ─── Resolve Image Helpers ───────────────────────────────────────────────────
-const resolveImage = (img) => {
-  if (!img) return '';
-  if (img.startsWith('http') || img.startsWith('blob:')) return img;
-  return `http://localhost:5000${img}`;
-};
+const resolveImage = getImageUrl;
 
 // ─── Toast helper using react-hot-toast ─────────────────────────────────────
 const showToast = (message, type) => {

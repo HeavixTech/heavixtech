@@ -3,13 +3,9 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Layers, BookOpen, ArrowRight, Sparkles, RefreshCw, AlertCircle } from 'lucide-react';
 
-const API_BASE = 'http://localhost:5000/api';
+import { API_BASE, getImageUrl } from '../../config/api';
 
-const resolveImage = (img) => {
-  if (!img) return '';
-  if (img.startsWith('http') || img.startsWith('blob:')) return img;
-  return `http://localhost:5000${img}`;
-};
+const resolveImage = getImageUrl;
 
 const Portfolio = () => {
   const [activeTab, setActiveTab] = useState('All');

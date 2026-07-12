@@ -9,7 +9,7 @@ import {
   ChevronRight, RefreshCw, AlertCircle, CheckCircle2, ChevronDown, X
 } from 'lucide-react';
 
-const API_BASE = 'http://localhost:5000/api';
+import { API_BASE } from '../../config/api';
 
 const Careers = () => {
   const [formData, setFormData] = useState({

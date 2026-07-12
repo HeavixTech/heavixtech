@@ -7,7 +7,7 @@ import {
   ChevronDown, ExternalLink, Phone, Globe, Building2, User, MapPin, Briefcase
 } from 'lucide-react';
 
-const API_BASE = 'http://localhost:5000/api';
+import { API_BASE } from '../../config/api';
 
 // ─── Status config ────────────────────────────────────────────────────────────
 const STATUS_CONFIG = {
