@@ -17,18 +17,7 @@ const Hero = () => {
       .catch(() => setLoaded(true));
   }, []);
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const handleTimeUpdate = () => {
-      if (video.currentTime >= LOOP_DURATION) {
-        video.currentTime = 0;
-        video.play();
-      }
-    };
-    video.addEventListener('timeupdate', handleTimeUpdate);
-    return () => video.removeEventListener('timeupdate', handleTimeUpdate);
-  }, []);
+
 
   const logosRow1 = [
     { name: 'Alef Education', icon: Activity, color: 'text-emerald-500' },
@@ -59,8 +48,11 @@ const Hero = () => {
         <video
           ref={videoRef}
           autoPlay
+          loop
           muted
           playsInline
+          preload="auto"
+          poster="/hero-poster.png"
           disablePictureInPicture
           className="absolute inset-0 w-full h-full object-cover z-0"
           style={{ pointerEvents: 'none' }}
