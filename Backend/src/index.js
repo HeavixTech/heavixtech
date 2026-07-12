@@ -21,11 +21,13 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/heavixtech';
 
-// Middleware — allow all origins (admin auth uses localStorage, not cookies)
+// Middleware
+const clientUrl = process.env.CLIENT_URL;
 app.use(cors({
-  origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  origin: clientUrl
+    ? clientUrl.split(',').map(url => url.trim().replace(/\/$/, '')) // remove trailing slash
+    : (origin, callback) => callback(null, true), // Echo origin back to satisfy credentials: true
+  credentials: true
 }));
 app.use(express.json());
 
