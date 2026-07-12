@@ -170,7 +170,7 @@ const AdminPortfolio = () => {
     tech: [],
   });
 
-  const showToast = (message, type) => setToast({ message, type });
+
 
   // 1. Fetching portfolios via TanStack Query
   const { data: portfolios = [], isLoading, isError } = useQuery({
