@@ -20,7 +20,7 @@ const STATUS_CONFIG = {
 const STATUSES = Object.keys(STATUS_CONFIG);
 
 // ─── Confirm Delete Modal ─────────────────────────────────────────────────────
-const ConfirmModal = ({ onConfirm, onCancel }) => (
+const ConfirmModal = ({ onConfirm, onCancel, isDeleting }) => (
   <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/30 backdrop-blur-sm">
     <div className="bg-white border border-gray-100 rounded-2xl p-8 max-w-sm w-full mx-4 shadow-2xl animate-fadeInSlide">
       <div className="flex items-center gap-3 mb-4">
@@ -34,8 +34,11 @@ const ConfirmModal = ({ onConfirm, onCancel }) => (
       </div>
       <p className="text-sm text-gray-500 mb-6">This application will be permanently deleted from the database.</p>
       <div className="flex gap-3">
-        <button onClick={onCancel} className="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-semibold hover:bg-gray-50">Cancel</button>
-        <button onClick={onConfirm} className="flex-1 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-semibold shadow-sm">Delete</button>
+        <button onClick={onCancel} disabled={isDeleting} className="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-semibold hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">Cancel</button>
+        <button onClick={onConfirm} disabled={isDeleting} className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 disabled:bg-red-300 text-white text-sm font-semibold shadow-sm disabled:cursor-not-allowed cursor-pointer">
+          {isDeleting && <RefreshCw className="h-3.5 w-3.5 animate-spin" />}
+          {isDeleting ? 'Deleting...' : 'Delete'}
+        </button>
       </div>
     </div>
   </div>
@@ -228,6 +231,7 @@ const AdminApplications = () => {
         <ConfirmModal
           onConfirm={() => deleteMutation.mutate(confirmDelete)}
           onCancel={() => setConfirmDelete(null)}
+          isDeleting={deleteMutation.isPending}
         />
       )}
       {selected && (
@@ -326,9 +330,12 @@ const AdminApplications = () => {
 
                   <button
                     onClick={() => setConfirmDelete(app._id)}
-                    className="p-1.5 rounded-lg border border-gray-200 hover:border-red-200 hover:bg-red-50 text-gray-400 hover:text-red-500"
+                    disabled={deleteMutation.isPending}
+                    className="p-1.5 rounded-lg border border-gray-200 hover:border-red-200 hover:bg-red-50 text-gray-400 hover:text-red-500 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    {deleteMutation.isPending && confirmDelete === app._id
+                      ? <RefreshCw className="h-4 w-4 animate-spin" />
+                      : <Trash2 className="h-4 w-4" />}
                   </button>
                 </div>
               </div>

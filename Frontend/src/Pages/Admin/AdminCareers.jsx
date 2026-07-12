@@ -18,7 +18,7 @@ const EMPTY_FORM = {
 };
 
 // ─── Confirm Delete Modal ─────────────────────────────────────────────────────
-const ConfirmModal = ({ onConfirm, onCancel }) => (
+const ConfirmModal = ({ onConfirm, onCancel, isDeleting }) => (
   <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/30 backdrop-blur-sm">
     <div className="bg-white border border-gray-100 rounded-2xl p-8 max-w-sm w-full mx-4 shadow-2xl">
       <div className="flex items-center gap-3 mb-3">
@@ -34,8 +34,11 @@ const ConfirmModal = ({ onConfirm, onCancel }) => (
         This job posting will be permanently removed. Candidates will no longer see it on the website.
       </p>
       <div className="flex gap-3">
-        <button onClick={onCancel} className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-semibold hover:bg-gray-50">Cancel</button>
-        <button onClick={onConfirm} className="flex-1 px-4 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-semibold shadow-sm">Delete</button>
+        <button onClick={onCancel} disabled={isDeleting} className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-semibold hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">Cancel</button>
+        <button onClick={onConfirm} disabled={isDeleting} className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 disabled:bg-red-300 text-white text-sm font-semibold shadow-sm disabled:cursor-not-allowed cursor-pointer">
+          {isDeleting && <RefreshCw className="h-3.5 w-3.5 animate-spin" />}
+          {isDeleting ? 'Deleting...' : 'Delete'}
+        </button>
       </div>
     </div>
   </div>
@@ -185,6 +188,7 @@ const AdminCareers = () => {
         <ConfirmModal
           onConfirm={() => deleteMutation.mutate(confirmDelete)}
           onCancel={() => setConfirmDelete(null)}
+          isDeleting={deleteMutation.isPending}
         />
       )}
       {previewJob && <PreviewModal job={previewJob} onClose={() => setPreviewJob(null)} />}
@@ -343,19 +347,22 @@ const AdminCareers = () => {
               <div className="flex gap-2 mt-5 pt-4 border-t border-gray-100">
                 <button
                   onClick={() => setPreviewJob(job)}
-                  className="flex-1 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-teal-600 transition-all"
+                  disabled={isSaving || deleteMutation.isPending}
+                  className="flex-1 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-teal-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   Preview
                 </button>
                 <button
                   onClick={() => handleEdit(job)}
-                  className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-200 text-xs font-bold text-gray-500 hover:text-blue-600 transition-all"
+                  disabled={isSaving || deleteMutation.isPending}
+                  className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-200 text-xs font-bold text-gray-500 hover:text-blue-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <Pencil className="h-3.5 w-3.5" /> Edit
                 </button>
                 <button
                   onClick={() => setConfirmDelete(job._id)}
-                  className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl bg-gray-50 hover:bg-red-50 border border-gray-200 hover:border-red-200 text-xs font-bold text-gray-500 hover:text-red-500 transition-all"
+                  disabled={isSaving || deleteMutation.isPending}
+                  className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl bg-gray-50 hover:bg-red-50 border border-gray-200 hover:border-red-200 text-xs font-bold text-gray-500 hover:text-red-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Delete
                 </button>
