@@ -1,0 +1,52 @@
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+
+// Layouts
+import ClientLayout from '../Layouts/ClientLayout';
+import AdminLayout from '../Layouts/AdminLayout';
+
+// Client Pages
+import Landing from '../Pages/Landing Page/Landing';
+import About from '../Pages/About/About';
+import Services from '../Pages/Services/Services';
+import Portfolio from '../Pages/Portfolio/Portfolio';
+import Contact from '../Pages/Contact Us/Contact';
+import Careers from '../Pages/Careers/Careers';
+
+// Admin Pages
+import Dashboard from '../Pages/Admin/Dashboard';
+import AdminPortfolio from '../Pages/Admin/AdminPortfolio';
+import AdminEnquiries from '../Pages/Admin/AdminEnquiries';
+import AdminSettings from '../Pages/Admin/AdminSettings';
+import Login from '../Pages/Admin/Login';
+import AdminCareers from '../Pages/Admin/AdminCareers';
+import AdminApplications from '../Pages/Admin/AdminApplications';
+
+const AppRoutes = () => {
+  return (
+    <Routes>
+      {/* Client Pages wrapped under ClientLayout */}
+      <Route path="/" element={<ClientLayout />}>
+        <Route index element={<Landing />} />
+        <Route path="about" element={<About />} />
+        <Route path="services" element={<Services />} />
+        <Route path="portfolio" element={<Portfolio />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="careers" element={<Careers />} />
+      </Route>
+
+      {/* Admin Pages wrapped under AdminLayout */}
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="login" element={<Login />} />
+        <Route path="portfolio" element={<AdminPortfolio />} />
+        <Route path="enquiries" element={<AdminEnquiries />} />
+        <Route path="settings" element={<AdminSettings />} />
+        <Route path="careers" element={<AdminCareers />} />
+        <Route path="applications" element={<AdminApplications />} />
+      </Route>
+    </Routes>
+  );
+};
+
+export default AppRoutes;

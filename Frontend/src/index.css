@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+/* Keyframes for premium animations */
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Animations classes */
+.animate-fadeInSlide {
+  animation: fadeInSlide 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideDown {
+  animation: slideDown 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 200ms ease-out forwards;
+}
+
+/* Premium smooth hover underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background-color: #2563eb; /* bg-blue-600 */
+  transition: width 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after {
+  width: calc(100% - 16px); /* Aligning with horizontal padding */
+}
+
+/* ── Navbar premium animations ── */
+@keyframes navMegaIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes navMegaOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.99);
+  }
+}
+
+@keyframes navStaggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes navMobileSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-mega-panel {
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.nav-mega-panel-in {
+  animation: navMegaIn 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nav-mega-panel-out {
+  animation: navMegaOut 280ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+.nav-backdrop {
+  animation: navBackdropIn 350ms ease-out forwards;
+}
+
+.nav-stagger-item {
+  opacity: 0;
+  animation: navStaggerIn 450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nav-mega-col.nav-stagger-item:nth-child(1) { animation-delay: 50ms; }
+.nav-mega-col.nav-stagger-item:nth-child(2) { animation-delay: 100ms; }
+.nav-mega-col.nav-stagger-item:nth-child(3) { animation-delay: 150ms; }
+.nav-mega-col.nav-stagger-item:nth-child(4) { animation-delay: 80ms; }
+.nav-mega-col.nav-stagger-item:nth-child(5) { animation-delay: 130ms; }
+.nav-mega-col.nav-stagger-item:nth-child(6) { animation-delay: 180ms; }
+.nav-mega-col.nav-stagger-item:nth-child(7) { animation-delay: 230ms; }
+
+.nav-dropdown-item {
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+  margin: -0.25rem;
+  transition:
+    transform 350ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+.nav-dropdown-item:hover {
+  transform: translateX(6px);
+  background-color: rgba(239, 246, 255, 0.6);
+}
+
+.nav-dropdown-item:hover .nav-dropdown-icon {
+  transform: scale(1.15);
+}
+
+.nav-dropdown-icon {
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1), color 250ms ease;
+}
+
+.nav-tech-item {
+  display: inline-block;
+  position: relative;
+  transition:
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 250ms ease;
+}
+
+.nav-tech-item::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 0;
+  height: 2px;
+  background: #2563eb;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+  transition: width 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-tech-item:hover {
+  transform: translateX(8px);
+}
+
+.nav-tech-item:hover::before {
+  width: 4px;
+}
+
+.nav-dropdown-trigger {
+  transition:
+    color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms ease;
+}
+
+.nav-dropdown-trigger:hover {
+  transform: translateY(-1px);
+}
+
+.nav-dropdown-trigger-active {
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08);
+}
+
+.nav-mobile-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-mobile-accordion-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.nav-mobile-accordion-inner {
+  overflow: hidden;
+}
+
+.nav-mobile-item {
+  animation: navMobileSlide 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.nav-mobile-item:nth-child(1) { animation-delay: 50ms; }
+.nav-mobile-item:nth-child(2) { animation-delay: 100ms; }
+.nav-mobile-item:nth-child(3) { animation-delay: 150ms; }
+.nav-mobile-item:nth-child(4) { animation-delay: 200ms; }
+.nav-mobile-item:nth-child(5) { animation-delay: 250ms; }
+.nav-mobile-item:nth-child(6) { animation-delay: 300ms; }
+
+.nav-cta-btn {
+  transition:
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 250ms ease,
+    box-shadow 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+}
+
+.nav-cta-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Infinite Scrolling Marquees */
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-33.333%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft 40s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight 40s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* Cursor dot ripple */
+@keyframes cursorDotPulse {
+  0%, 100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes cursorRippleBreath {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes cursorRippleRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.45;
+  }
+  60% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.animate-cursor-dot-pulse {
+  animation: cursorDotPulse 2s ease-in-out infinite;
+}
+
+.animate-cursor-ripple-breath {
+  animation: cursorRippleBreath 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-cursor-ripple-ring {
+  animation: cursorRippleRing 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Animated navbar logo — neutral, layout-safe */
+@keyframes logoSubtlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes logoLetterBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes logoLetterIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-logo-subtle-pulse {
+  animation: logoSubtlePulse 2.5s ease-in-out infinite;
+}
+
+.animate-logo-letter-bounce {
+  animation: logoLetterBounce 2s ease-in-out infinite;
+}
+
+.animate-logo-letter-in {
+  animation: logoLetterIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
