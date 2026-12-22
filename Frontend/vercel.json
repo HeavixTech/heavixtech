@@ -5,8 +5,55 @@
       "destination": "/about.html"
     },
     {
+      "source": "/services",
+      "destination": "/services.html"
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/portfolio.html"
+    },
+    {
+      "source": "/portfolio/leadfront",
+      "destination": "/portfolio/leadfront.html"
+    },
+    {
+      "source": "/portfolio/edi-clearinghouse",
+      "destination": "/portfolio/edi-clearinghouse.html"
+    },
+    {
+      "source": "/portfolio/regnxt",
+      "destination": "/portfolio/regnxt.html"
+    },
+    {
+      "source": "/portfolio/loadsync",
+      "destination": "/portfolio/loadsync.html"
+    },
+    {
+      "source": "/careers",
+      "destination": "/careers.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/admin.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
