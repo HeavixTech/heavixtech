@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Mail, Users, Target, Shield, Zap, Sparkles } from 'lucide-react';
+import { COMPANY_POSITIONING } from '../../config/pageSeo';
 
 const About = () => {
   const location = useLocation();
@@ -110,6 +111,7 @@ const About = () => {
           <p className="text-lg text-gray-500 mt-6 max-w-3xl leading-relaxed">
             HeavixTech was founded with the mission of delivering high-performance, secure, and visually stunning digital systems. Our teams combine expert programming standards with creative interface designs to build enterprise-grade software that helps businesses scale dynamically.
           </p>
+          <p className="text-lg text-gray-600 mt-4 max-w-3xl leading-relaxed">{COMPANY_POSITIONING}</p>
         </div>
       </div>
 
