@@ -5,6 +5,7 @@ export const FOUNDER_NAME = 'Faheem Zafar';
 export const FOUNDER_ROLE = 'Founder & CEO';
 export const FOUNDER_FACEBOOK = 'https://www.facebook.com/faheem.zafar.52';
 export const COMPANY_LINKEDIN = 'https://www.linkedin.com/company/heavixtech/';
+export const COMPANY_POSITIONING = 'HeavixTech is headquartered in New York, United States, with its core engineering and delivery team based in Pakistan.';
 const LOGO = `${ORIGIN}/Logo1.png`;
 const FOUNDER_PHOTO = `${ORIGIN}/faheem-zafar-headshot.webp`;
 const ORGANIZATION_ID = `${ORIGIN}/#organization`;
