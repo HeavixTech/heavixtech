@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://heavixtech.com
+Host: https://www.heavixtech.com
 
 # Sitemap
-Sitemap: https://heavixtech.com/sitemap.xml
+Sitemap: https://www.heavixtech.com/sitemap.xml

@@ -9,11 +9,11 @@ const About = () => {
 
   const teamMembers = [
     {
-      name: 'Dr. Sarah K.',
-      role: 'Chief Executive Officer & Founder',
-      image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=450',
-      bio: 'Sarah has over 15 years of industry leadership in software engineering and cloud ecosystems. Former Principal Architect at tech conglomerates.',
-      tags: ['Leadership', 'System Architecture', 'Strategy'],
+      name: 'Faheem Zafar',
+      role: 'Founder & CEO',
+      initials: 'FZ',
+      bio: 'Faheem Zafar is the Founder & CEO of HeavixTech.',
+      facebook: 'https://www.facebook.com/faheem.zafar.52',
     },
     {
       name: 'Alex Rivera',
@@ -155,11 +155,17 @@ const About = () => {
               >
                 {/* Picture Frame */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                  />
+                  {member.image ? (
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    />
+                  ) : (
+                    <div aria-hidden="true" className="flex h-full items-center justify-center bg-teal-50 text-5xl font-bold tracking-tight text-teal-800">
+                      {member.initials}
+                    </div>
+                  )}
                   {isHighlighted && (
                     <div className="absolute inset-0 bg-teal-500/5 animate-pulse pointer-events-none" />
                   )}
@@ -179,7 +185,16 @@ const About = () => {
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-6 border-t border-gray-100">
+                  {member.facebook ? (
+                    <a
+                      href={member.facebook}
+                      className="mt-6 w-fit border-t border-gray-100 pt-6 text-sm font-semibold text-teal-700 hover:underline"
+                    >
+                      {member.name} on Facebook
+                    </a>
+                  ) : null}
+
+                  {!member.facebook && <div className="mt-6 pt-6 border-t border-gray-100">
                     {/* Skill tags */}
                     <div className="flex flex-wrap gap-2 mb-5">
                       {member.tags.map((tag, tIdx) => (
@@ -220,7 +235,7 @@ const About = () => {
                         <Mail className="h-4 w-4" />
                       </a>
                     </div>
-                  </div>
+                  </div>}
 
                 </div>
 
