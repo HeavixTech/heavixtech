@@ -1,4 +1,14 @@
 import { Portfolio } from '../models/portfolioModel.js';
+import { projectLinkKind, publicProjectUrl } from '../config/portfolioProjectLink.js';
+
+function normalizeProjectLink(value) {
+  if (value === undefined || value === null) return { value };
+  const url = publicProjectUrl(value.url);
+  if (!url || !projectLinkKind(value.kind)) {
+    return { message: 'Choose a project link type and enter a public HTTPS URL.' };
+  }
+  return { value: { url, kind: value.kind } };
+}
 
 export const getPortfolios = async (req, res) => {
   try {
@@ -12,6 +22,8 @@ export const getPortfolios = async (req, res) => {
 export const createPortfolio = async (req, res) => {
   try {
     const { type, category, title, description, image, stats, tech } = req.body;
+    const link = normalizeProjectLink(req.body.projectLink);
+    if (link.message) return res.status(400).json({ message: link.message });
     if (!type || !category || !title || !description || !image || !stats) {
       return res.status(400).json({ message: 'Type, category, title, description, image and stats are required' });
     }
@@ -23,6 +35,7 @@ export const createPortfolio = async (req, res) => {
       image,
       stats,
       tech: Array.isArray(tech) ? tech : [],
+      ...(link.value ? { projectLink: link.value } : {}),
     });
     await item.save();
     return res.status(201).json(item);
@@ -35,6 +48,8 @@ export const updatePortfolio = async (req, res) => {
   try {
     const { id } = req.params;
     const { type, category, title, description, image, stats, tech } = req.body;
+    const link = normalizeProjectLink(req.body.projectLink);
+    if (link.message) return res.status(400).json({ message: link.message });
     const item = await Portfolio.findById(id);
     if (!item) {
       return res.status(404).json({ message: 'Portfolio item not found' });
@@ -46,6 +61,7 @@ export const updatePortfolio = async (req, res) => {
     if (image) item.image = image;
     if (stats) item.stats = stats;
     if (tech !== undefined) item.tech = Array.isArray(tech) ? tech : [];
+    if (link.value !== undefined) item.projectLink = link.value ?? undefined;
     await item.save();
     return res.status(200).json(item);
   } catch (error) {
