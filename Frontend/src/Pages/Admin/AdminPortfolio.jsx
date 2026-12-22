@@ -1,3 +1,4 @@
+import { adminFetch } from '../../config/adminSession';
 import React, { useState, useRef, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
@@ -70,7 +71,7 @@ const ImageUploader = ({ value, onChange, label = 'Project Image' }) => {
     const fd = new FormData();
     fd.append('image', file);
     try {
-      const res = await fetch(`${API_BASE}/upload`, { method: 'POST', body: fd });
+      const res = await adminFetch(`${API_BASE}/upload`, { method: 'POST', body: fd });
       const data = await res.json();
       if (data.url) onChange(data.url);
     } catch {
@@ -179,7 +180,7 @@ const AdminPortfolio = () => {
   const { data: portfolios = [], isLoading, isError } = useQuery({
     queryKey: ['portfolios'],
     queryFn: async () => {
-      const res = await fetch(`${API_BASE}/portfolios`);
+      const res = await adminFetch(`${API_BASE}/portfolios`);
       if (!res.ok) throw new Error('Could not retrieve portfolio list');
       return res.json();
     },
@@ -188,7 +189,7 @@ const AdminPortfolio = () => {
   // 2. Mutations
   const createMutation = useMutation({
     mutationFn: async (payload) => {
-      const res = await fetch(`${API_BASE}/portfolios`, {
+      const res = await adminFetch(`${API_BASE}/portfolios`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -206,7 +207,7 @@ const AdminPortfolio = () => {
 
   const updateMutation = useMutation({
     mutationFn: async ({ id, payload }) => {
-      const res = await fetch(`${API_BASE}/portfolios/${id}`, {
+      const res = await adminFetch(`${API_BASE}/portfolios/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -224,7 +225,7 @@ const AdminPortfolio = () => {
 
   const deleteMutation = useMutation({
     mutationFn: async (id) => {
-      const res = await fetch(`${API_BASE}/portfolios/${id}`, { method: 'DELETE' });
+      const res = await adminFetch(`${API_BASE}/portfolios/${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Delete request failed');
       return res.json();
     },

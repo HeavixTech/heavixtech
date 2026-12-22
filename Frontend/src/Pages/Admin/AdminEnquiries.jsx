@@ -1,3 +1,4 @@
+import { adminFetch } from '../../config/adminSession';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
@@ -56,7 +57,7 @@ const DetailModal = ({ inquiry, onClose }) => {
 
   const statusMutation = useMutation({
     mutationFn: async (status) => {
-      const res = await fetch(`${API_BASE}/inquiries/${inquiry._id}/status`, {
+      const res = await adminFetch(`${API_BASE}/inquiries/${inquiry._id}/status`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status }),
@@ -200,7 +201,7 @@ const AdminEnquiries = () => {
   const { data: inquiries = [], isLoading, isError } = useQuery({
     queryKey: ['inquiries'],
     queryFn: async () => {
-      const res = await fetch(`${API_BASE}/inquiries`);
+      const res = await adminFetch(`${API_BASE}/inquiries`);
       if (!res.ok) throw new Error('Failed to load inquiries');
       return res.json();
     },
@@ -210,7 +211,7 @@ const AdminEnquiries = () => {
   // Delete mutation
   const deleteMutation = useMutation({
     mutationFn: async (id) => {
-      const res = await fetch(`${API_BASE}/inquiries/${id}`, { method: 'DELETE' });
+      const res = await adminFetch(`${API_BASE}/inquiries/${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Delete failed');
       return res.json();
     },
@@ -225,7 +226,7 @@ const AdminEnquiries = () => {
   // Inline status mutation (from card)
   const statusMutation = useMutation({
     mutationFn: async ({ id, status }) => {
-      const res = await fetch(`${API_BASE}/inquiries/${id}/status`, {
+      const res = await adminFetch(`${API_BASE}/inquiries/${id}/status`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status }),

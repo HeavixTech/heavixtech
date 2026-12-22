@@ -1,3 +1,4 @@
+import { adminFetch } from '../../config/adminSession';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
@@ -51,7 +52,7 @@ const DetailModal = ({ application, onClose }) => {
 
   const statusMutation = useMutation({
     mutationFn: async (status) => {
-      const res = await fetch(`${API_BASE}/applications/${application._id}/status`, {
+      const res = await adminFetch(`${API_BASE}/applications/${application._id}/status`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status }),
@@ -177,7 +178,7 @@ const AdminApplications = () => {
   const { data: applications = [], isLoading, isError } = useQuery({
     queryKey: ['applications'],
     queryFn: async () => {
-      const res = await fetch(`${API_BASE}/applications`);
+      const res = await adminFetch(`${API_BASE}/applications`);
       if (!res.ok) throw new Error('Failed to load applications');
       return res.json();
     },
@@ -186,7 +187,7 @@ const AdminApplications = () => {
   // Delete mutation
   const deleteMutation = useMutation({
     mutationFn: async (id) => {
-      const res = await fetch(`${API_BASE}/applications/${id}`, { method: 'DELETE' });
+      const res = await adminFetch(`${API_BASE}/applications/${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Delete failed');
       return res.json();
     },
@@ -201,7 +202,7 @@ const AdminApplications = () => {
   // Status mutation
   const statusMutation = useMutation({
     mutationFn: async ({ id, status }) => {
-      const res = await fetch(`${API_BASE}/applications/${id}/status`, {
+      const res = await adminFetch(`${API_BASE}/applications/${id}/status`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status }),

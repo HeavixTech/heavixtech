@@ -1,3 +1,4 @@
+import { adminFetch } from '../../config/adminSession';
 import React, { useState, useEffect, useRef } from 'react';
 import toast from 'react-hot-toast';
 import {
@@ -66,7 +67,7 @@ const ImageUploader = ({ value, onChange, label = 'Image' }) => {
     const fd = new FormData();
     fd.append('image', file);
     try {
-      const res = await fetch(`${API_BASE}/upload`, { method: 'POST', body: fd });
+      const res = await adminFetch(`${API_BASE}/upload`, { method: 'POST', body: fd });
       const data = await res.json();
       if (data.url) onChange(data.url);
     } catch {
@@ -228,7 +229,7 @@ const HeadingsTab = ({ showToast, onStatsUpdate }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${API_BASE}/settings`)
+    adminFetch(`${API_BASE}/settings`)
       .then((r) => r.json())
       .then((data) => { setForm(data); setLoading(false); })
       .catch(() => setLoading(false));
@@ -237,7 +238,7 @@ const HeadingsTab = ({ showToast, onStatsUpdate }) => {
   const handleSave = async () => {
     setSaving(true);
     try {
-      const res = await fetch(`${API_BASE}/settings`, {
+      const res = await adminFetch(`${API_BASE}/settings`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
@@ -358,7 +359,7 @@ const ServicesTab = ({ showToast }) => {
 
   const load = () => {
     setLoading(true);
-    fetch(`${API_BASE}/services`)
+    adminFetch(`${API_BASE}/services`)
       .then((r) => r.json())
       .then((d) => { setItems(Array.isArray(d) ? d : []); setLoading(false); })
       .catch(() => setLoading(false));
@@ -381,7 +382,7 @@ const ServicesTab = ({ showToast }) => {
     setSaving(true);
     try {
       const url = editId ? `${API_BASE}/services/${editId}` : `${API_BASE}/services`;
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method: editId ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
@@ -394,7 +395,7 @@ const ServicesTab = ({ showToast }) => {
 
   const handleDelete = async (id) => {
     try {
-      const res = await fetch(`${API_BASE}/services/${id}`, { method: 'DELETE' });
+      const res = await adminFetch(`${API_BASE}/services/${id}`, { method: 'DELETE' });
       if (res.ok) { showToast('Service deleted.', 'success'); load(); }
       else showToast('Failed to delete.', 'error');
     } catch { showToast('Connection error.', 'error'); }
@@ -526,7 +527,7 @@ const InsightsTab = ({ showToast }) => {
 
   const load = () => {
     setLoading(true);
-    fetch(`${API_BASE}/case-studies`)
+    adminFetch(`${API_BASE}/case-studies`)
       .then((r) => r.json())
       .then((d) => { setItems(Array.isArray(d) ? d : []); setLoading(false); })
       .catch(() => setLoading(false));
@@ -548,7 +549,7 @@ const InsightsTab = ({ showToast }) => {
     setSaving(true);
     try {
       const url = editId ? `${API_BASE}/case-studies/${editId}` : `${API_BASE}/case-studies`;
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method: editId ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
@@ -561,7 +562,7 @@ const InsightsTab = ({ showToast }) => {
 
   const handleDelete = async (id) => {
     try {
-      const res = await fetch(`${API_BASE}/case-studies/${id}`, { method: 'DELETE' });
+      const res = await adminFetch(`${API_BASE}/case-studies/${id}`, { method: 'DELETE' });
       if (res.ok) { showToast('Deleted.', 'success'); load(); }
       else showToast('Failed.', 'error');
     } catch { showToast('Error.', 'error'); }
@@ -707,7 +708,7 @@ const TeamTab = ({ showToast }) => {
 
   const load = () => {
     setLoading(true);
-    fetch(`${API_BASE}/team`)
+    adminFetch(`${API_BASE}/team`)
       .then((r) => r.json())
       .then((d) => { setItems(Array.isArray(d) ? d : []); setLoading(false); })
       .catch(() => setLoading(false));
@@ -730,7 +731,7 @@ const TeamTab = ({ showToast }) => {
     setSaving(true);
     try {
       const url = editId ? `${API_BASE}/team/${editId}` : `${API_BASE}/team`;
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method: editId ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
@@ -743,7 +744,7 @@ const TeamTab = ({ showToast }) => {
 
   const handleDelete = async (id) => {
     try {
-      const res = await fetch(`${API_BASE}/team/${id}`, { method: 'DELETE' });
+      const res = await adminFetch(`${API_BASE}/team/${id}`, { method: 'DELETE' });
       if (res.ok) { showToast('Member removed.', 'success'); load(); }
       else showToast('Failed.', 'error');
     } catch { showToast('Error.', 'error'); }
@@ -867,9 +868,9 @@ const Dashboard = () => {
 
   useEffect(() => {
     Promise.all([
-      fetch(`${API_BASE}/services`).then((r) => r.json()).catch(() => []),
-      fetch(`${API_BASE}/case-studies`).then((r) => r.json()).catch(() => []),
-      fetch(`${API_BASE}/team`).then((r) => r.json()).catch(() => []),
+      adminFetch(`${API_BASE}/services`).then((r) => r.json()).catch(() => []),
+      adminFetch(`${API_BASE}/case-studies`).then((r) => r.json()).catch(() => []),
+      adminFetch(`${API_BASE}/team`).then((r) => r.json()).catch(() => []),
     ]).then(([s, c, t]) => {
       setCounts({
         services: Array.isArray(s) ? s.length : 0,
