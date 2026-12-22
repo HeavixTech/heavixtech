@@ -185,6 +185,7 @@ const ClientLayout = () => {
                                 <li><Link to="/contact" className="hover:text-blue-600 transition-colors">Contact</Link></li>
                                 <li><a href="mailto:support@heavixtech.com" className="hover:text-blue-600 transition-colors">Support Email</a></li>
                                 <li><a href="https://www.linkedin.com/company/heavixtech/" className="hover:text-blue-600 transition-colors">LinkedIn</a></li>
+                                <li><a href="https://www.facebook.com/profile.php?id=61577881905879" className="hover:text-blue-600 transition-colors">Facebook</a></li>
                             </ul>
                         </div>
 

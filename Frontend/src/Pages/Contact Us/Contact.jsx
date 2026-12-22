@@ -4,6 +4,32 @@ import { Globe, Users, ChevronDown, CheckCircle, AlertCircle, RefreshCw, Send } 
 
 import { API_BASE } from '../../config/api';
 
+const INQUIRY_TIMEOUT_MS = 75_000;
+const UNCONFIRMED_INQUIRY = 'We couldn’t confirm your inquiry.';
+
+const submitInquiry = async (payload) => {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), INQUIRY_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(`${API_BASE}/inquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok || data?.success !== true) {
+      throw new Error(UNCONFIRMED_INQUIRY);
+    }
+    return data;
+  } catch {
+    throw new Error(UNCONFIRMED_INQUIRY);
+  } finally {
+    clearTimeout(timeout);
+  }
+};
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     fullName: '',
@@ -41,16 +67,8 @@ const Contact = () => {
 
   // TanStack Query mutation for form submission
   const submitMutation = useMutation({
-    mutationFn: async (payload) => {
-      const res = await fetch(`${API_BASE}/inquiries`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Submission failed');
-      return data;
-    },
+    mutationFn: submitInquiry,
+    retry: false,
   });
 
   const handleSubmit = (e) => {
@@ -82,7 +100,7 @@ const Contact = () => {
             <CheckCircle className="h-10 w-10" />
           </div>
           <h1 className="text-4xl font-extrabold tracking-tight text-gray-900 mb-4">
-            Message Sent!
+            Inquiry Received
           </h1>
           <p className="text-gray-500 text-lg leading-relaxed mb-4">
             Thank you, <span className="font-semibold text-gray-800">{formData.fullName}</span>! Your inquiry has been received.
@@ -125,7 +143,13 @@ const Contact = () => {
           {submitMutation.isError && (
             <div className="flex items-start gap-3 bg-red-50 border border-red-200 rounded-xl p-4 text-sm text-red-600">
               <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
-              <span>{submitMutation.error?.message || 'Something went wrong. Please try again.'}</span>
+              <span role="alert">
+                {UNCONFIRMED_INQUIRY}{' '}
+                <a href="mailto:support@heavixtech.com" className="font-semibold underline">
+                  Email support@heavixtech.com
+                </a>
+                {' '}instead of submitting again.
+              </span>
             </div>
           )}
 
