@@ -1,5 +1,6 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { getPageSeo } from '../config/pageSeo.js';
 
 // Layouts
 import ClientLayout from '../Layouts/ClientLayout';
@@ -24,6 +25,17 @@ import AdminApplications from '../Pages/Admin/AdminApplications';
 import NotFound from '../Pages/NotFound';
 
 const AppRoutes = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const { title, canonical } = getPageSeo(pathname);
+    document.title = title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
+    for (const platform of ['og', 'twitter']) {
+      document.querySelector(`meta[property="${platform}:title"]`)?.setAttribute('content', title);
+      document.querySelector(`meta[property="${platform}:url"]`)?.setAttribute('content', canonical);
+    }
+  }, [pathname]);
   return (
     <Routes>
       {/* Client Pages wrapped under ClientLayout */}
