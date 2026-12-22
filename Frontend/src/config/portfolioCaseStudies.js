@@ -1,5 +1,5 @@
 // Only these published projects use a company-owned case study instead of a stored external URL.
-const cases = [
+export const portfolioCaseStudies = [
   {
     slug: 'leadfront',
     title: 'LeadFront: AI Voice & Omnichannel Contact Center',
@@ -33,11 +33,11 @@ const cases = [
 ];
 
 export function findCaseStudyBySlug(slug) {
-  return cases.find(project => project.slug === slug);
+  return portfolioCaseStudies.find(project => project.slug === slug);
 }
 
 export function findCaseStudyByTitle(title) {
-  return cases.find(project => project.title === title);
+  return portfolioCaseStudies.find(project => project.title === title);
 }
 
 export const caseStudyPath = (project) => `/portfolio/${project.slug}`;
