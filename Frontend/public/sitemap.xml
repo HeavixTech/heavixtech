@@ -1,29 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://www.heavixtech.com/</loc>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://www.heavixtech.com/about</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.heavixtech.com/services</loc>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.heavixtech.com/careers</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.heavixtech.com/contact</loc>
-    <priority>0.8</priority>
-  </url>
-
+  <url><loc>https://www.heavixtech.com/</loc></url>
+  <url><loc>https://www.heavixtech.com/about</loc></url>
+  <url><loc>https://www.heavixtech.com/services</loc></url>
+  <url><loc>https://www.heavixtech.com/portfolio</loc></url>
+  <url><loc>https://www.heavixtech.com/portfolio/leadfront</loc></url>
+  <url><loc>https://www.heavixtech.com/portfolio/edi-clearinghouse</loc></url>
+  <url><loc>https://www.heavixtech.com/portfolio/regnxt</loc></url>
+  <url><loc>https://www.heavixtech.com/portfolio/loadsync</loc></url>
+  <url><loc>https://www.heavixtech.com/careers</loc></url>
+  <url><loc>https://www.heavixtech.com/contact</loc></url>
 </urlset>
