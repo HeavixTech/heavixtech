@@ -1,3 +1,4 @@
+import { adminLogin, adminLoginGuard, adminSetup, adminSetupGuard, requireAdmin } from '../config/adminAuth.js';
 import express from 'express';
 import multer from 'multer';
 import path from 'path';
@@ -10,7 +11,6 @@ import { getPortfolios, createPortfolio, updatePortfolio, deletePortfolio } from
 import { getInquiries, createInquiry, updateInquiryStatus, deleteInquiry } from '../controller/inquiryController.js';
 import { getJobs, createJob, updateJob, deleteJob } from '../controller/jobController.js';
 import { getApplications, createApplication, updateApplicationStatus, deleteApplication } from '../controller/applicationController.js';
-
 
 const router = express.Router();
 
@@ -34,6 +34,22 @@ const upload = multer({
 });
 
 import cloudinary from '../utils/cloudinary.js';
+
+// Only these marketing reads and incoming public forms are available without a session.
+router.get('/settings', getSettings);
+router.get('/services', getServices);
+router.get('/case-studies', getCaseStudies);
+router.get('/team', getTeam);
+router.get('/portfolios', getPortfolios);
+router.post('/inquiries', createInquiry);
+router.get('/jobs', getJobs);
+router.post('/applications', createApplication);
+
+router.post('/auth/setup', adminSetupGuard, adminSetup);
+router.post('/auth/login', adminLoginGuard, adminLogin);
+
+// Default-deny: subsequent administrative handlers, including upload and private lists.
+router.use(requireAdmin);
 
 // Single image upload route
 router.post('/upload', upload.single('image'), async (req, res) => {
@@ -88,68 +104,42 @@ router.post('/upload', upload.single('image'), async (req, res) => {
   }
 });
 
-// Auth route
-router.post('/auth/login', (req, res) => {
-  const { email, password } = req.body;
-  if (email === 'heavixtech@tech.com' && password === 'heavixtech.123') {
-    return res.status(200).json({
-      success: true,
-      token: 'heavixtech-admin-super-token-12345',
-      user: {
-        email: 'heavixtech@tech.com',
-        role: 'Administrator'
-      }
-    });
-  }
-  return res.status(401).json({
-    success: false,
-    message: 'Invalid credentials'
-  });
-});
 
 // Settings routes
-router.get('/settings', getSettings);
 router.put('/settings', updateSettings);
 
 // Services routes
-router.get('/services', getServices);
 router.post('/services', createService);
 router.put('/services/:id', updateService);
 router.delete('/services/:id', deleteService);
 
 // Case Studies / Blogs routes
-router.get('/case-studies', getCaseStudies);
 router.post('/case-studies', createCaseStudy);
 router.put('/case-studies/:id', updateCaseStudy);
 router.delete('/case-studies/:id', deleteCaseStudy);
 
 // Team members routes
-router.get('/team', getTeam);
 router.post('/team', createTeamMember);
 router.put('/team/:id', updateTeamMember);
 router.delete('/team/:id', deleteTeamMember);
 
 // Portfolio routes
-router.get('/portfolios', getPortfolios);
 router.post('/portfolios', createPortfolio);
 router.put('/portfolios/:id', updatePortfolio);
 router.delete('/portfolios/:id', deletePortfolio);
 
 // Inquiry / Contact Form routes
 router.get('/inquiries', getInquiries);
-router.post('/inquiries', createInquiry);
 router.patch('/inquiries/:id/status', updateInquiryStatus);
 router.delete('/inquiries/:id', deleteInquiry);
 
 // Job openings routes
-router.get('/jobs', getJobs);
 router.post('/jobs', createJob);
 router.put('/jobs/:id', updateJob);
 router.delete('/jobs/:id', deleteJob);
 
 // Job applications routes
 router.get('/applications', getApplications);
-router.post('/applications', createApplication);
 router.patch('/applications/:id/status', updateApplicationStatus);
 router.delete('/applications/:id', deleteApplication);
 
