@@ -1,3 +1,5 @@
+import { caseStudyPath, findCaseStudyBySlug } from './portfolioCaseStudies.js';
+
 const homepageSeo = {
   title: 'HeavixTech | Premium Enterprise Systems & Custom Software Development',
   canonical: 'https://www.heavixtech.com/',
@@ -9,5 +11,8 @@ const aboutSeo = {
 };
 
 export function getPageSeo(pathname) {
-  return /^\/about\/?$/i.test(pathname) ? aboutSeo : homepageSeo;
+  if (/^\/about\/?$/i.test(pathname)) return aboutSeo;
+  const project = findCaseStudyBySlug(pathname.match(/^\/portfolio\/([a-z0-9-]+)\/?$/)?.[1]);
+  if (project) return { title: `${project.title} | HeavixTech Case Study`, canonical: `https://www.heavixtech.com${caseStudyPath(project)}` };
+  return homepageSeo;
 }
