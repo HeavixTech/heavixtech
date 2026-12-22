@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { clearAdminSession, getAdminSession } from '../config/adminSession';
+import React, { useEffect, useState } from 'react';
 import { Outlet, NavLink, Link, useLocation, Navigate, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -19,22 +20,31 @@ const AdminLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const token = localStorage.getItem('heavixtech-admin-token');
-  const email = localStorage.getItem('heavixtech-admin-email') || 'heavixtech@tech.com';
+  const session = getAdminSession();
+  const email = session?.email ?? '';
+
+  useEffect(() => {
+    if (!session) return undefined;
+    const timeout = setTimeout(() => {
+      if (getAdminSession()) return;
+      clearAdminSession();
+      navigate('/admin/login', { replace: true });
+    }, Math.max(0, session.expiresAt - Date.now()) + 1);
+    return () => clearTimeout(timeout);
+  }, [navigate, session]);
 
   if (location.pathname === '/admin/login') {
     return <Outlet />;
   }
 
-  if (!token) {
+  if (!session) {
     return <Navigate to="/admin/login" replace />;
   }
 
   const handleLogout = (e) => {
     e.preventDefault();
-    localStorage.removeItem('heavixtech-admin-token');
-    localStorage.removeItem('heavixtech-admin-email');
-    navigate('/admin/login');
+    clearAdminSession();
+    navigate('/admin/login', { replace: true });
   };
 
   const navigation = [
