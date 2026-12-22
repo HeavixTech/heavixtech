@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Layers, BookOpen, ArrowRight, Sparkles, RefreshCw, AlertCircle } from 'lucide-react';
+import { Layers, BookOpen, ArrowRight, ExternalLink, Sparkles, RefreshCw, AlertCircle } from 'lucide-react';
 
 import { API_BASE, getImageUrl } from '../../config/api';
+import { PORTFOLIO_LINK_LABELS, projectLinkKind, publicProjectUrl } from '../../config/portfolioProjectLink';
 
 const resolveImage = getImageUrl;
 
@@ -111,73 +112,90 @@ const Portfolio = () => {
         ) : (
           /* Portfolio Cards */
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {filteredItems.map((item) => (
-              <div 
-                key={item._id}
-                className="group bg-white border border-gray-150 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:border-teal-150 transition-all duration-300 flex flex-col justify-between"
-              >
-                {/* Image and Stats Badge */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                  <img 
-                    src={resolveImage(item.image)} 
-                    alt={item.title} 
-                    className="absolute inset-0 h-full w-full object-cover group-hover:scale-102 transition-transform duration-500 ease-out"
-                    onError={(e) => { e.target.style.display = 'none'; }}
-                  />
-                  
-                  {item.stats && (
-                    <div className="absolute top-4 left-4 bg-slate-900/90 backdrop-blur-sm text-teal-300 border border-slate-700/50 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide shadow-sm z-10">
-                      {item.stats}
-                    </div>
-                  )}
+            {filteredItems.map((item) => {
+              const destination = publicProjectUrl(item.projectLink?.url);
+              const kind = item.projectLink?.kind;
+              const label = projectLinkKind(kind) ? PORTFOLIO_LINK_LABELS[kind] : null;
+              return (
+                <div 
+                  key={item._id}
+                  className="group relative bg-white border border-gray-150 rounded-3xl focus-within:ring-2 focus-within:ring-teal-600 overflow-hidden shadow-sm hover:shadow-xl hover:border-teal-150 transition-all duration-300 flex flex-col justify-between"
+                >
+                  {/* Image and Stats Badge */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <img 
+                      src={resolveImage(item.image)} 
+                      alt={item.title} 
+                      className="absolute inset-0 h-full w-full object-cover group-hover:scale-102 transition-transform duration-500 ease-out"
+                      onError={(e) => { e.target.style.display = 'none'; }}
+                    />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-40" />
-                </div>
-
-                {/* Details */}
-                <div className="p-8 flex-1 flex flex-col justify-between">
-                  <div>
-                    <span className={`inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider mb-4 ${
-                      item.type === 'Case Study' ? 'text-teal-600' : 'text-blue-600'
-                    }`}>
-                      {item.type === 'Case Study' ? <Layers className="h-3.5 w-3.5" /> : <BookOpen className="h-3.5 w-3.5" />}
-                      {item.type} • {item.category}
-                    </span>
-                    
-                    <h3 className="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors mb-3 leading-snug">
-                      {item.title}
-                    </h3>
-                    
-                    <p className="text-sm text-gray-500 leading-relaxed mb-6">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {/* Tech and CTA links */}
-                  <div>
-                    {item.tech && item.tech.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 pt-4 border-t border-gray-100 mb-6">
-                        {item.tech.map((t, idx) => (
-                          <span 
-                            key={idx}
-                            className="text-[10px] font-bold text-gray-500 bg-slate-50 border border-gray-100 px-2.5 py-1 rounded-full"
-                          >
-                            {t}
-                          </span>
-                        ))}
+                    {item.stats && (
+                      <div className="absolute top-4 left-4 bg-slate-900/90 backdrop-blur-sm text-teal-300 border border-slate-700/50 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide shadow-sm z-10">
+                        {item.stats}
                       </div>
                     )}
 
-                    <Link 
-                      to="/contact" 
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-600 group-hover:text-teal-700 hover:underline cursor-pointer"
-                    >
-                      Request Details <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                    </Link>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-40" />
+                  </div>
+
+                  {/* Details */}
+                  <div className="p-8 flex-1 flex flex-col justify-between">
+                    <div>
+                      <span className={`inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider mb-4 ${
+                        item.type === 'Case Study' ? 'text-teal-600' : 'text-blue-600'
+                      }`}>
+                        {item.type === 'Case Study' ? <Layers className="h-3.5 w-3.5" /> : <BookOpen className="h-3.5 w-3.5" />}
+                        {item.type} • {item.category}
+                      </span>
+
+                      <h3 className="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors mb-3 leading-snug">
+                        {item.title}
+                      </h3>
+
+                      <p className="text-sm text-gray-500 leading-relaxed mb-6">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    {/* Tech and CTA links */}
+                    <div>
+                      {item.tech && item.tech.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 pt-4 border-t border-gray-100 mb-6">
+                          {item.tech.map((t, idx) => (
+                            <span 
+                              key={idx}
+                              className="text-[10px] font-bold text-gray-500 bg-slate-50 border border-gray-100 px-2.5 py-1 rounded-full"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      {destination && label ? (
+                        <a
+                          href={destination}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${label}: ${item.title} (opens in a new tab)`}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:underline after:absolute after:inset-0 after:z-20"
+                        >
+                          {label} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <Link
+                          to="/contact"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-600 group-hover:text-teal-700 hover:underline cursor-pointer"
+                        >
+                          Request Details <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

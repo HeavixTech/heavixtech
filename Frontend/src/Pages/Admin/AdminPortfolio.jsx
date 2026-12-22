@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 
 import { API_BASE, getImageUrl } from '../../config/api';
+import { PORTFOLIO_LINK_LABELS, projectLinkKind, publicProjectUrl } from '../../config/portfolioProjectLink';
 
 // ─── Resolve Image Helpers ───────────────────────────────────────────────────
 const resolveImage = getImageUrl;
@@ -170,6 +171,8 @@ const AdminPortfolio = () => {
     title: '',
     description: '',
     image: '',
+    projectUrl: '',
+    projectKind: '',
     stats: '',
     tech: [],
   });
@@ -247,6 +250,8 @@ const AdminPortfolio = () => {
       title: '',
       description: '',
       image: '',
+      projectUrl: '',
+      projectKind: '',
       stats: '',
       tech: [],
     });
@@ -262,6 +267,8 @@ const AdminPortfolio = () => {
       title: item.title,
       description: item.description,
       image: item.image || '',
+      projectUrl: item.projectLink?.url ?? '',
+      projectKind: item.projectLink?.kind ?? '',
       stats: item.stats || '',
       tech: item.tech || [],
     });
@@ -284,9 +291,15 @@ const AdminPortfolio = () => {
       ? techInput.split(',').map((t) => t.trim()).filter((t) => t.length > 0)
       : [];
 
+    const { projectUrl, projectKind, ...fields } = form;
+    const destination = publicProjectUrl(projectUrl);
+    if (projectUrl.trim() && (!destination || !projectLinkKind(projectKind))) {
+      return showToast('Enter a public HTTPS link and choose the correct link type.', 'error');
+    }
     const payload = {
-      ...form,
+      ...fields,
       tech: processedTech,
+      projectLink: destination ? { url: destination, kind: projectKind } : null,
     };
 
     if (editId) {
@@ -402,6 +415,36 @@ const AdminPortfolio = () => {
           </div>
 
           <ImageUploader value={form.image} onChange={(v) => setForm((p) => ({ ...p, image: v }))} label="Showcase Cover Image *" />
+
+          <fieldset className="grid grid-cols-1 sm:grid-cols-[2fr_1fr] gap-4">
+            <legend className="text-xs font-bold text-gray-500 mb-2 uppercase tracking-wider">Public project link (optional)</legend>
+            <div>
+              <label htmlFor="portfolio-project-url" className="block text-sm font-semibold text-gray-700 mb-1">External HTTPS URL</label>
+              <input
+                id="portfolio-project-url"
+                type="url"
+                maxLength={2048}
+                aria-describedby="portfolio-project-hint"
+                value={form.projectUrl}
+                onChange={(e) => setForm((p) => ({ ...p, projectUrl: e.target.value }))}
+                placeholder="https://public-project-site.com/"
+                className="w-full bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm text-gray-800 focus-visible:ring-2 focus-visible:ring-blue-300"
+              />
+              <p id="portfolio-project-hint" className="mt-1 text-xs text-gray-500">Check the destination while signed out. Leave blank to keep Request Details.</p>
+            </div>
+            <div>
+              <label htmlFor="portfolio-project-kind" className="block text-sm font-semibold text-gray-700 mb-1">Link type</label>
+              <select
+                id="portfolio-project-kind"
+                value={form.projectKind}
+                onChange={(e) => setForm((p) => ({ ...p, projectKind: e.target.value }))}
+                className="w-full bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm text-gray-800 focus-visible:ring-2 focus-visible:ring-blue-300"
+              >
+                <option value="">Choose a type</option>
+                {Object.entries(PORTFOLIO_LINK_LABELS).map(([kind, label]) => <option key={kind} value={kind}>{label}</option>)}
+              </select>
+            </div>
+          </fieldset>
 
           <div>
             <label className="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wider">Technologies Used (comma separated)</label>
