@@ -115,6 +115,10 @@ const Contact = () => {
             <p className="text-gray-500 mt-4 leading-relaxed">
               Tell us about your project. Our engineering team will evaluate your requirements and reach out within 1–2 business days.
             </p>
+            <p className="mt-4 text-sm text-gray-600">
+              <span className="font-semibold">Support:</span>{' '}
+              <a href="mailto:support@heavixtech.com" className="font-semibold text-teal-700 underline hover:text-teal-800">support@heavixtech.com</a>
+            </p>
           </div>
 
           {/* API error banner */}
