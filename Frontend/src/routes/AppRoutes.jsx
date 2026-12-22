@@ -11,6 +11,7 @@ import Landing from '../Pages/Landing Page/Landing';
 import About from '../Pages/About/About';
 import Services from '../Pages/Services/Services';
 import Portfolio from '../Pages/Portfolio/Portfolio';
+import PortfolioCaseStudy from '../Pages/Portfolio/PortfolioCaseStudy';
 import Contact from '../Pages/Contact Us/Contact';
 import Careers from '../Pages/Careers/Careers';
 
@@ -44,6 +45,7 @@ const AppRoutes = () => {
         <Route path="about" element={<About />} />
         <Route path="services" element={<Services />} />
         <Route path="portfolio" element={<Portfolio />} />
+        <Route path="portfolio/:slug" element={<PortfolioCaseStudy />} />
         <Route path="contact" element={<Contact />} />
         <Route path="careers" element={<Careers />} />
       </Route>
