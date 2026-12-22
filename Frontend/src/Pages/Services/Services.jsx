@@ -12,6 +12,26 @@ import {
   ArrowRight,
   Sparkles
 } from 'lucide-react';
+import { caseStudyPath, portfolioCaseStudies } from '../../config/portfolioCaseStudies';
+
+const featuredCaseStudyTopics = {
+  leadfront: {
+    label: 'AI contact center',
+    summary: 'Voice and digital messages connected with scheduling and CRM workflows.',
+  },
+  'edi-clearinghouse': {
+    label: 'Healthcare claims',
+    summary: 'EDI transactions, eligibility checks, claim submissions, and status tracking.',
+  },
+  regnxt: {
+    label: 'Fintech reporting',
+    summary: 'Rules-based validation, review, and audit tracking for regulatory submissions.',
+  },
+  loadsync: {
+    label: 'Logistics software',
+    summary: 'Freight booking and shipment tracking for shippers, brokers, and carriers.',
+  },
+};
 
 const Services = () => {
   const servicesList = [
@@ -83,16 +103,17 @@ const Services = () => {
             <Sparkles className="h-4 w-4 text-teal-500" /> WHAT WE DELIVER
           </span>
           <h1 className="text-4xl font-extrabold text-gray-900 mt-2 sm:text-5xl leading-[1.1] tracking-tight">
-            Our Enterprise Engineering Capabilities
+            Custom Software Development and Integration
           </h1>
           <p className="text-lg text-gray-500 mt-6 leading-relaxed">
-            We build secure, robust, and visually stunning digital products. Explore our core services designed to help digital-forward organizations scale efficiently.
+            HeavixTech builds web and mobile apps, SaaS platforms, and integrations for teams that need their systems to work together. Explore services for building a new product, automating a manual workflow, or improving an existing platform.
           </p>
         </div>
       </div>
 
       {/* Services Grid */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="max-w-7xl mx-auto px-6 lg:px-8" aria-labelledby="services-offerings-heading">
+        <h2 id="services-offerings-heading" className="sr-only">Software development services</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {servicesList.map((service, index) => (
             <div 
@@ -137,7 +158,36 @@ const Services = () => {
             </div>
           ))}
         </div>
-      </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-6 lg:px-8 mt-20" aria-labelledby="services-proof-heading">
+        <div className="max-w-3xl mb-8">
+          <h2 id="services-proof-heading" className="text-3xl font-extrabold tracking-tight text-gray-900">
+            Software delivery case studies
+          </h2>
+          <p className="text-gray-500 mt-4 leading-relaxed">
+            See how HeavixTech contributed as a delivery partner to software projects in customer operations, healthcare, financial services, and logistics.
+          </p>
+        </div>
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {portfolioCaseStudies
+            .filter(project => Object.hasOwn(featuredCaseStudyTopics, project.slug))
+            .map(project => {
+              const { label, summary } = featuredCaseStudyTopics[project.slug];
+              return (
+                <li key={project.slug} className="bg-white border border-gray-150 rounded-3xl p-8 shadow-sm">
+                  <p className="text-xs font-bold uppercase tracking-wider text-teal-700">{label}</p>
+                  <h3 className="text-xl font-bold text-gray-900 mt-2">
+                    <Link to={caseStudyPath(project)} className="inline-flex items-center gap-2 hover:text-teal-700 hover:underline focus-visible:underline">
+                      {project.title} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </h3>
+                  <p className="text-sm text-gray-500 leading-relaxed mt-3">{summary}</p>
+                </li>
+              );
+            })}
+        </ul>
+      </section>
 
     </div>
   );
