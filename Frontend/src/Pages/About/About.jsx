@@ -12,6 +12,8 @@ const About = () => {
       name: 'Faheem Zafar',
       role: 'Founder & CEO',
       initials: 'FZ',
+      image: '/faheem-zafar-headshot.webp',
+      imagePosition: '50% 22%',
       bio: 'Faheem Zafar is the Founder & CEO of HeavixTech.',
       facebook: 'https://www.facebook.com/faheem.zafar.52',
     },
@@ -159,6 +161,7 @@ const About = () => {
                     <img
                       src={member.image}
                       alt={member.name}
+                      style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
                       className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                     />
                   ) : (
