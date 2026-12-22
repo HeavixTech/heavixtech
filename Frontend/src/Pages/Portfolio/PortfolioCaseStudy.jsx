@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 
 import { API_BASE, getImageUrl } from '../../config/api';
-import { findCaseStudyBySlug } from '../../config/portfolioCaseStudies';
+import { caseStudyPath, findCaseStudyBySlug, portfolioCaseStudies } from '../../config/portfolioCaseStudies';
 
 export default function PortfolioCaseStudy() {
   const { slug } = useParams();
@@ -54,6 +54,8 @@ export default function PortfolioCaseStudy() {
   if (isPending) return <section className={wrap} aria-busy="true">{back}<p role="status" className="mt-6">Loading case study…</p></section>;
 
   const cover = getImageUrl(item.image);
+  const related = portfolioCaseStudies.filter(other => other.slug !== project.slug
+    && portfolios.some(record => record.title === other.title && record.type === 'Case Study'));
   return (
     <article className={wrap}>
       {back}
@@ -94,6 +96,18 @@ export default function PortfolioCaseStudy() {
           </a>
         )}
       </div>
+      {related.length > 0 && (
+        <nav aria-label="More HeavixTech case studies" className="mt-12 border-t border-slate-200 pt-7">
+          <h2 className="text-xl font-bold text-slate-900">More HeavixTech case studies</h2>
+          <ul className="mt-3 space-y-2">
+            {related.map(other => (
+              <li key={other.slug}>
+                <Link to={caseStudyPath(other)} className="font-semibold text-teal-700 hover:underline">{other.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </article>
   );
 }
