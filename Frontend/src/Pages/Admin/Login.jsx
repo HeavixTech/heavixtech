@@ -4,6 +4,8 @@ import toast from 'react-hot-toast';
 import { Lock, Mail, Shield, AlertCircle, RefreshCw, Eye, EyeOff } from 'lucide-react';
 
 import { API_BASE } from '../../config/api';
+import { getAdminSession, setAdminSession } from '../../config/adminSession';
+import OwnerSetup from './OwnerSetup';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -11,12 +13,17 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [setupToken, setSetupToken] = useState(null);
   const navigate = useNavigate();
 
-  // If already logged in, redirect to admin panel
   useEffect(() => {
-    const token = localStorage.getItem('heavixtech-admin-token');
-    if (token) {
+    const fragment = window.location.hash;
+    if (fragment.startsWith('#setup=')) {
+      const token = fragment.slice('#setup='.length);
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+      if (/^[A-Za-z0-9_-]{43}$/.test(token)) setSetupToken(token);
+    }
+    if (getAdminSession()) {
       navigate('/admin');
     }
   }, [navigate]);
@@ -34,28 +41,34 @@ const Login = () => {
     try {
       const res = await fetch(`${API_BASE}/auth/login`, {
         method: 'POST',
+        redirect: 'error',
+        credentials: 'omit',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(75_000),
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({ email, password }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
 
-      if (res.ok && data.success) {
-        localStorage.setItem('heavixtech-admin-token', data.token);
-        localStorage.setItem('heavixtech-admin-email', data.user.email);
+      if (res.ok && data?.success === true && setAdminSession(data)) {
         toast.success('Signed in successfully!');
         navigate('/admin');
       } else {
-        setError(data.message || 'Invalid email or password.');
+        if (res.status === 429) setError('Too many sign-in attempts. Try again in a few minutes.');
+        else if (res.status === 401) setError('Invalid email or password.');
+        else setError('Admin sign-in is unavailable.');
       }
-    } catch (err) {
-      setError('Cannot connect to the authorization server. Please ensure the backend is running.');
+    } catch {
+      setError('Could not reach the admin sign-in service.');
     } finally {
       setLoading(false);
     }
   };
+
+  if (setupToken) return <OwnerSetup token={setupToken} onCancel={() => setSetupToken(null)} />;
 
   return (
     <div

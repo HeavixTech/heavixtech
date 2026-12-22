@@ -1,3 +1,4 @@
+import { adminFetch } from '../../config/adminSession';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
@@ -102,7 +103,7 @@ const AdminCareers = () => {
   const { data: jobs = [], isLoading, isError } = useQuery({
     queryKey: ['jobs'],
     queryFn: async () => {
-      const res = await fetch(`${API_BASE}/jobs`);
+      const res = await adminFetch(`${API_BASE}/jobs`);
       if (!res.ok) throw new Error('Failed to fetch job postings');
       return res.json();
     },
@@ -111,7 +112,7 @@ const AdminCareers = () => {
   // Mutations
   const createMutation = useMutation({
     mutationFn: async (payload) => {
-      const res = await fetch(`${API_BASE}/jobs`, {
+      const res = await adminFetch(`${API_BASE}/jobs`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -125,7 +126,7 @@ const AdminCareers = () => {
 
   const updateMutation = useMutation({
     mutationFn: async ({ id, payload }) => {
-      const res = await fetch(`${API_BASE}/jobs/${id}`, {
+      const res = await adminFetch(`${API_BASE}/jobs/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -139,7 +140,7 @@ const AdminCareers = () => {
 
   const deleteMutation = useMutation({
     mutationFn: async (id) => {
-      const res = await fetch(`${API_BASE}/jobs/${id}`, { method: 'DELETE' });
+      const res = await adminFetch(`${API_BASE}/jobs/${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Delete failed');
       return res.json();
     },
