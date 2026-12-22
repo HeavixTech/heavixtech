@@ -59,8 +59,8 @@ const Contact = () => {
               </div>
               <div>
                 <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Email Us</p>
-                <a href="mailto:heavixtech@gmail.com" className="text-sm font-semibold text-gray-800 hover:text-blue-600 transition-colors">
-                  heavixtech@gmail.com
+                <a href="mailto:support@heavixtech.com" className="text-sm font-semibold text-gray-800 hover:text-blue-600 transition-colors">
+                  support@heavixtech.com
                 </a>
               </div>
             </div>
