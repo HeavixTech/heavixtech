@@ -29,12 +29,46 @@ const AppRoutes = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const { title, canonical } = getPageSeo(pathname);
-    document.title = title;
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
-    for (const platform of ['og', 'twitter']) {
-      document.querySelector(`meta[property="${platform}:title"]`)?.setAttribute('content', title);
-      document.querySelector(`meta[property="${platform}:url"]`)?.setAttribute('content', canonical);
+    const page = getPageSeo(pathname);
+    document.title = page.title;
+    const setTag = (tagName, attr, key, value, valueAttr = 'content') => {
+      let tag = document.head.querySelector(`${tagName}[${attr}="${key}"]`);
+      if (!value) {
+        tag?.remove();
+        return;
+      }
+      if (!tag) {
+        tag = document.createElement(tagName);
+        tag.setAttribute(attr, key);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute(valueAttr, value);
+    };
+    setTag('link', 'rel', 'canonical', page.canonical, 'href');
+    setTag('meta', 'name', 'description', page.description);
+    setTag('meta', 'name', 'robots', page.robots);
+    for (const [key, value] of Object.entries({
+      type: 'website', site_name: 'HeavixTech', title: page.title,
+      description: page.description, url: page.canonical, image: page.image, 'image:alt': page.imageAlt,
+    })) setTag('meta', 'property', `og:${key}`, page.canonical ? value : undefined);
+    for (const [key, value] of Object.entries({
+      card: 'summary', title: page.title, description: page.description, image: page.image, 'image:alt': page.imageAlt,
+    })) {
+      document.head.querySelector(`meta[property="twitter:${key}"]`)?.remove();
+      setTag('meta', 'name', `twitter:${key}`, page.canonical ? value : undefined);
+    }
+    document.head.querySelector('meta[property="twitter:url"]')?.remove();
+    let schema = document.getElementById('page-structured-data');
+    if (page.structuredData) {
+      if (!schema) {
+        schema = document.createElement('script');
+        schema.id = 'page-structured-data';
+        schema.type = 'application/ld+json';
+        document.head.appendChild(schema);
+      }
+      schema.textContent = JSON.stringify(page.structuredData);
+    } else {
+      schema?.remove();
     }
   }, [pathname]);
   return (
