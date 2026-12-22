@@ -1,23 +1,60 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Play, Activity, ShieldCheck, Zap, Heart, Terminal, Database } from 'lucide-react';
 
 import { API_BASE } from '../../../config/api';
 
-const LOOP_DURATION = 60;
+const HERO_POSTER = '/hero-poster.webp';
+const HERO_VIDEO_MEDIA = '(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+const DEFAULT_HERO_TITLE = 'Custom Software Development and AI Automation';
+const DEFAULT_HERO_SUBTITLE = 'HeavixTech builds web and mobile applications, SaaS platforms, and workflow automations that connect with your existing systems.';
+
+const readText = (value) => typeof value === 'string' ? value.trim() : '';
 
 const Hero = () => {
-  const videoRef = useRef(null);
   const [settings, setSettings] = useState(null);
-  const [loaded, setLoaded] = useState(false);
+  const [canPlayVideo, setCanPlayVideo] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
 
   useEffect(() => {
-    fetch(`${API_BASE}/settings`)
-      .then((r) => r.json())
-      .then((data) => { setSettings(data); setLoaded(true); })
-      .catch(() => setLoaded(true));
+    const controller = new AbortController();
+    fetch(`${API_BASE}/settings`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) return null;
+        return response.json();
+      })
+      .then((data) => {
+        if (!controller.signal.aborted && data && typeof data === 'object') setSettings(data);
+      })
+      .catch(() => { /* Keep the default copy when settings aren't available. */ });
+
+    return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
 
+    const desktopMotion = window.matchMedia(HERO_VIDEO_MEDIA);
+    const connection = window.navigator.connection;
+    const updateVideo = () => {
+      const shouldPlay = desktopMotion.matches &&
+        !window.navigator.userAgentData?.mobile &&
+        !connection?.saveData;
+      setCanPlayVideo(shouldPlay);
+      if (!shouldPlay) setVideoPlaying(false);
+    };
+
+    updateVideo();
+    desktopMotion.addEventListener?.('change', updateVideo);
+    connection?.addEventListener?.('change', updateVideo);
+    return () => {
+      desktopMotion.removeEventListener?.('change', updateVideo);
+      connection?.removeEventListener?.('change', updateVideo);
+    };
+  }, []);
+
+  const heroBadge = readText(settings?.heroBadge);
+  const heroTitle = readText(settings?.heroTitle) || DEFAULT_HERO_TITLE;
+  const heroSubtitle = readText(settings?.heroSubtitle) || DEFAULT_HERO_SUBTITLE;
 
   const logosRow1 = [
     { name: 'Alef Education', icon: Activity, color: 'text-emerald-500' },
@@ -45,20 +82,31 @@ const Hero = () => {
     <section className="relative w-full overflow-hidden">
       {/* Video Hero */}
       <div className="relative h-screen w-full flex items-center justify-center bg-slate-950 overflow-hidden">
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          poster="/hero-poster.png"
-          disablePictureInPicture
-          className="absolute inset-0 w-full h-full object-cover z-0"
-          style={{ pointerEvents: 'none' }}
-        >
-          <source src="/Hero.mp4" type="video/mp4" />
-        </video>
+        <img
+          src={HERO_POSTER}
+          alt=""
+          aria-hidden="true"
+          width={1024}
+          height={1024}
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+        />
+        {canPlayVideo && (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="none"
+            disablePictureInPicture
+            aria-hidden="true"
+            onPlaying={() => setVideoPlaying(true)}
+            onError={() => setVideoPlaying(false)}
+            className={`absolute inset-0 w-full h-full object-cover z-0 pointer-events-none ${videoPlaying ? 'opacity-100' : 'opacity-0'}`}
+          >
+            <source src="/Hero.mp4" type="video/mp4" />
+          </video>
+        )}
 
         <div
           className="absolute inset-0 z-10 pointer-events-none"
@@ -71,26 +119,22 @@ const Hero = () => {
           <div className="flex flex-col items-start text-left max-w-xl w-full">
 
             {/* Badge */}
-            {loaded && settings?.heroBadge && (
+            {heroBadge && (
               <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold bg-white/10 backdrop-blur-md border border-white/20 text-white mb-8">
                 <span className="flex h-2 w-2 rounded-full bg-white animate-pulse" />
-                <span>{settings.heroBadge}</span>
+                <span>{heroBadge}</span>
               </div>
             )}
 
             {/* Title */}
-            {loaded && settings?.heroTitle && (
-              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.15] mb-5">
-                {settings.heroTitle}
-              </h1>
-            )}
+            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.15] mb-5">
+              {heroTitle}
+            </h1>
 
             {/* Subtitle */}
-            {loaded && settings?.heroSubtitle && (
-              <p className="text-base text-white/90 leading-relaxed mb-10">
-                {settings.heroSubtitle}
-              </p>
-            )}
+            <p className="text-base text-white/90 leading-relaxed mb-10">
+              {heroSubtitle}
+            </p>
 
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row items-start gap-4 w-full sm:w-auto">
