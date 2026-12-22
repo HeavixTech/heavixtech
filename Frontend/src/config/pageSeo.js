@@ -71,7 +71,7 @@ export const adminPageSeo = {
   robots: 'noindex, nofollow',
 };
 
-const notFoundSeo = {
+export const notFoundSeo = {
   title: 'Page not found | HeavixTech',
   description: 'The requested page could not be found.',
   robots: 'noindex, follow',
