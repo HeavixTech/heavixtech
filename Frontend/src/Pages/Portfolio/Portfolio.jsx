@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Layers, BookOpen, ArrowRight, ExternalLink, Sparkles, RefreshCw, AlertCircle } from 'lucide-react';
 
 import { API_BASE, getImageUrl } from '../../config/api';
+import { caseStudyPath, findCaseStudyByTitle } from '../../config/portfolioCaseStudies';
 import { PORTFOLIO_LINK_LABELS, projectLinkKind, publicProjectUrl } from '../../config/portfolioProjectLink';
 
 const resolveImage = getImageUrl;
@@ -113,6 +114,7 @@ const Portfolio = () => {
           /* Portfolio Cards */
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {filteredItems.map((item) => {
+              const caseStudy = item.type === 'Case Study' ? findCaseStudyByTitle(item.title) : undefined;
               const destination = publicProjectUrl(item.projectLink?.url);
               const kind = item.projectLink?.kind;
               const label = projectLinkKind(kind) ? PORTFOLIO_LINK_LABELS[kind] : null;
@@ -173,7 +175,15 @@ const Portfolio = () => {
                         </div>
                       )}
 
-                      {destination && label ? (
+                      {caseStudy ? (
+                        <Link
+                          to={caseStudyPath(caseStudy)}
+                          aria-label={`View case study: ${item.title}`}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:underline after:absolute after:inset-0 after:z-20"
+                        >
+                          View case study <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                      ) : destination && label ? (
                         <a
                           href={destination}
                           target="_blank"
