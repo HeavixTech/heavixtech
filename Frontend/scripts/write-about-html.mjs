@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import {
-  adminPageSeo, COMPANY_LINKEDIN, FOUNDER_FACEBOOK, FOUNDER_NAME, FOUNDER_ROLE, publicPageSeo,
+  adminPageSeo, COMPANY_LINKEDIN, COMPANY_POSITIONING, FOUNDER_FACEBOOK, FOUNDER_NAME, FOUNDER_ROLE, publicPageSeo,
 } from '../src/config/pageSeo.js';
 
 const dist = new URL('../dist/', import.meta.url);
@@ -32,7 +32,7 @@ function pageHtml(page) {
   );
   let html = stripped.replace('</head>', () => `  ${tags.join('\n  ')}\n</head>`);
   if (page.path === '/about') {
-    const fallback = `<div id="root"><main class="max-w-7xl mx-auto px-6 pt-32 pb-24"><h1>About HeavixTech</h1><p>${escape(FOUNDER_NAME)} is the ${escape(FOUNDER_ROLE)} of HeavixTech.</p><p><a href="${FOUNDER_FACEBOOK}">Faheem Zafar on Facebook</a> · <a href="${COMPANY_LINKEDIN}">HeavixTech on LinkedIn</a></p></main></div>`;
+    const fallback = `<div id="root"><main class="max-w-7xl mx-auto px-6 pt-32 pb-24"><h1>About HeavixTech</h1><p>${escape(FOUNDER_NAME)} is the ${escape(FOUNDER_ROLE)} of HeavixTech.</p><p>${escape(COMPANY_POSITIONING)}</p><p><a href="${FOUNDER_FACEBOOK}">Faheem Zafar on Facebook</a> · <a href="${COMPANY_LINKEDIN}">HeavixTech on LinkedIn</a></p></main></div>`;
     if (!html.includes('<div id="root"></div>')) throw new Error('Missing React fallback root.');
     html = html.replace('<div id="root"></div>', () => fallback);
   }
