@@ -1,3 +1,4 @@
+import { COMPANY_INSTAGRAM } from '../config/pageSeo';
 import React, { useState, useEffect, useRef } from 'react';
 import { Outlet, Link } from 'react-router-dom';
 import Navbar from '../component/Navbar';
@@ -186,6 +187,7 @@ const ClientLayout = () => {
                                 <li><a href="mailto:support@heavixtech.com" className="hover:text-blue-600 transition-colors">Support Email</a></li>
                                 <li><a href="https://www.linkedin.com/company/heavixtech/" className="hover:text-blue-600 transition-colors">LinkedIn</a></li>
                                 <li><a href="https://www.facebook.com/profile.php?id=61577881905879" className="hover:text-blue-600 transition-colors">Facebook</a></li>
+                                <li><a href={COMPANY_INSTAGRAM} className="hover:text-blue-600 transition-colors">Instagram</a></li>
                             </ul>
                         </div>
 
