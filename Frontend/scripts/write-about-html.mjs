@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import {
-  adminPageSeo, COMPANY_LINKEDIN, COMPANY_POSITIONING, FOUNDER_FACEBOOK, FOUNDER_NAME, FOUNDER_ROLE, publicPageSeo,
+  adminPageSeo, COMPANY_LINKEDIN, COMPANY_POSITIONING, FOUNDER_FACEBOOK, FOUNDER_NAME, FOUNDER_ROLE, notFoundSeo, publicPageSeo,
 } from '../src/config/pageSeo.js';
 import { caseStudyPath, portfolioCaseStudies } from '../src/config/portfolioCaseStudies.js';
 
@@ -54,7 +54,7 @@ function pageHtml(page) {
     `<script id="page-structured-data" type="application/ld+json">${JSON.stringify(page.structuredData).replaceAll('<', '\\u003c')}</script>`,
   );
   let html = stripped.replace('</head>', () => `  ${tags.join('\n  ')}\n</head>`);
-  if (page.path) {
+  if (page.path || page === notFoundSeo) {
     if (!html.includes('<div id="root"></div>')) throw new Error('Missing React fallback root.');
     html = html.replace('<div id="root"></div>', () => fallbackHtml(page));
   }
@@ -69,4 +69,5 @@ await Promise.all([
     return writeFile(new URL(file, dist), pageHtml(page));
   }),
   writeFile(new URL('admin.html', dist), pageHtml(adminPageSeo)),
+  writeFile(new URL('404.html', dist), pageHtml(notFoundSeo)),
 ]);
